@@ -1,0 +1,125 @@
+SERVICE=order-service
+IMAGE=ghcr.io/bxcowo/order-service:20251214203439
+K8S_IMAGE=ghcr.io/bxcowo/order-service:20251214203439
+TAG=20251214203439
+K8S_VERSION=v1.34.0
+[i] usando daemon de minikube para que el cluster vea la imagen
+[+] Building 1.5s (13/13)                                                                                                        docker:desktop-linux
+ => [internal] load build definition from Dockerfile.python-template                                                                             0.0s
+ => => transferring dockerfile: 886B                                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/python:3.12-slim                                                                              1.3s
+ => [auth] library/python:pull token for registry-1.docker.io                                                                                    0.0s
+ => [internal] load .dockerignore                                                                                                                0.0s
+ => => transferring context: 273B                                                                                                                0.0s
+ => [1/7] FROM docker.io/library/python:3.12-slim@sha256:fa48eefe2146644c2308b909d6bb7651a768178f84fc9550dcd495e4d6d84d01                        0.0s
+ => [internal] load build context                                                                                                                0.0s
+ => => transferring context: 430B                                                                                                                0.0s
+[+] Building 1.6s (13/13) FINISHED                                                                                             docker:desktop-linux0 => [internal] load build definition from Dockerfile.python-template                                                                           0.0s
+ => => transferring dockerfile: 886B                                                                                                           0.0s0 => [internal] load metadata for docker.io/library/python:3.12-slim                                                                            1.3s
+ => [auth] library/python:pull token for registry-1.docker.io                                                                                  0.0s0 => [internal] load .dockerignore                                                                                                              0.0s
+ => => transferring context: 273B                                                                                                              0.0s0 => [1/7] FROM docker.io/library/python:3.12-slim@sha256:fa48eefe2146644c2308b909d6bb7651a768178f84fc9550dcd495e4d6d84d01                      0.0s
+ => [internal] load build context                                                                                                              0.0s0 => => transferring context: 430B                                                                                                              0.0s
+ => CACHED [2/7] RUN set -eux;     rm -f /etc/apt/apt.conf.d/docker-clean || true;     apt-get update;     apt-get install -y --no-install-re  0.0s0 => CACHED [3/7] WORKDIR /app                                                                                                                  0.0s
+ => CACHED [4/7] COPY requirements.txt /app/requirements.txt                                                                                   0.0s0 => CACHED [5/7] RUN pip install --no-cache-dir -r /app/requirements.txt || true                                                               0.0s
+ => CACHED [6/7] COPY . /app                                                                                                                   0.0s0 => CACHED [7/7] RUN useradd -m app && chown -R app:app /app                                                                                   0.0s
+ => exporting to image                                                                                                                         0.0s0 => => exporting layers                                                                                                                        0.0s
+ => => writing image sha256:0251ca9ce4ee3973bb8c9aa7c47675404cc5f429e2fc33c86b69649beac46990                                                   0.0s0 => => naming to ghcr.io/bxcowo/order-service:20251214203439                                                                                   0.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/nyskypy72eas2goij55zcrjn3
+[OK] build in-minikube -> ghcr.io/bxcowo/order-service:20251214203439
+The push refers to repository [ghcr.io/bxcowo/order-service]
+cfc7769eda1b: Layer already exists
+9e76562de8fc: Layer already exists
+b3d265d13b45: Layer already exists
+789d1793a542: Layer already exists
+db6f6329b445: Layer already exists
+1b89882a5400: Layer already exists
+602c1c97924f: Layer already exists
+644f9c869502: Layer already exists
+d3ed01caa084: Layer already exists
+77a2b55fbe8b: Layer already exists
+20251214203439: digest: sha256:a03e083b2d00ec0b80374ed4b5c66083a353ab6b200cb2bab6e583fdc3d5ae71 size: 2415
+Command "packages" is deprecated, use `syft scan` instead
+ ✔ Parsed image                                                           sha256:0251ca9ce4ee3973bb8c9aa7c47675404cc5f429e2fc33c86b69649beac46990
+ ✔ Cataloged contents                                                            a03e083b2d00ec0b80374ed4b5c66083a353ab6b200cb2bab6e583fdc3d5ae71
+   ├── ✔ Packages                        [117 packages]
+   ├── ✔ Executables                     [777 executables]
+   ├── ✔ File metadata                   [2,725 locations]
+   └── ✔ File digests                    [2,725 files]
+SBOM -> artifacts/order-service-sbom.json
+WARNING: Image reference ghcr.io/bxcowo/order-service:20251214203439 uses a tag, not a digest, to identify the image to sign.
+    This can lead you to sign a different image than the intended one. Please use a
+    digest (example.com/ubuntu@sha256:abc123...) rather than tag
+    (example.com/ubuntu:latest) for the input to cosign. The ability to refer to
+    images by tag will be removed in a future release.
+
+Generating ephemeral keys...
+
+	The sigstore service, hosted by sigstore a Series of LF Projects, LLC, is provided pursuant to the Hosted Project Tools Terms of Use, available at https://lfprojects.org/policies/hosted-project-tools-terms-of-use/.
+	Note that if your submission includes personal data associated with this signed artifact, it will be part of an immutable record.
+	This may include the email address associated with the account with which you authenticate your contractual Agreement.
+	This information will be used for signing this artifact and will be stored in public transparency logs and cannot be removed later, and is subject to the Immutable Record notice at https://lfprojects.org/policies/hosted-project-tools-immutable-records/.
+
+By typing 'y', you attest that (1) you are not submitting the personal data of any other person; and (2) you understand and agree to the statement and the Agreement terms at the URLs listed above.
+Your browser will now be opened to:
+https://oauth2.sigstore.dev/auth/auth?access_type=online&client_id=sigstore&code_challenge=dwQChlObqhsnzm1tK2490RSLEskZZ50GCcAU4HiPBx8&code_challenge_method=S256&nonce=aV99c_JJmgLTfeKbc4jI8g&redirect_uri=http%3A%2F%2Flocalhost%3A39163%2Fauth%2Fcallback&response_type=code&scope=openid+email&state=T12P68m6LbA1qX07wN1d9A
+Gtk-Message: 22:20:06.357: Not loading module "atk-bridge": The functionality is provided by GTK natively. Please try to not load it.
+ ✔ Vulnerability DB                [updated]
+ ✔ Parsed image                                                           sha256:0251ca9ce4ee3973bb8c9aa7c47675404cc5f429e2fc33c86b69649beac46990
+ ✔ Cataloged contents                                                            a03e083b2d00ec0b80374ed4b5c66083a353ab6b200cb2bab6e583fdc3d5ae71
+   ├── ✔ Packages                        [117 packages]
+   ├── ✔ Executables                     [777 executables]
+   ├── ✔ File metadata                   [2,725 locations]
+   └── ✔ File digests                    [2,725 files]
+ ✔ Scanned for vulnerabilities     [81 vulnerability matches]
+   ├── by severity: 0 critical, 0 high, 13 medium, 8 low, 59 negligible (1 unknown)
+GRYPE -> artifacts/order-service-grype.sarif (gate: fail-on high)
+Manifest -> artifacts/order-service.yaml
+[i] Asegurando minikube (k8s=v1.34.0)
+minikube status >/dev/null 2>&1 || \
+minikube start --driver=docker --kubernetes-version=v1.34.0 --cpus=2 --memory=2000
+😄  minikube v1.37.0 en Ubuntu 22.04
+✨  Using the docker driver based on existing profile
+👍  Starting "minikube" primary control-plane node in "minikube" cluster
+🚜  Pulling base image v0.0.48 ...
+🔄  Restarting existing docker container for "minikube" ...
+🐳  Preparando Kubernetes v1.34.0 en Docker 28.4.0...
+🔎  Verifying Kubernetes components...
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Complementos habilitados: storage-provisioner, default-storageclass
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
+deployment.apps/order-service configured
+service/order-service unchanged
+kubectl rollout status deploy/order-service -n default --timeout=180s
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "order-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "order-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "order-service" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "order-service" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "order-service" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "order-service" rollout to finish: 1 old replicas are pending termination...
+deployment "order-service" successfully rolled out
+[i] smoke: order-service/default -> http://127.0.0.1:8001
+curl: (22) The requested URL returned error: 404
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Directory listing for /</title>
+</head>
+<body>
+<h1>Directory listing for /</h1>
+<hr>
+<ul>
+<li><a href=".evidence/">.evidence/</a></li>
+<li><a href=".tag">.tag</a></li>
+<li><a href="in/">in/</a></li>
+<li><a href="requirements.txt">requirements.txt</a></li>
+<li><a href="server.py">server.py</a></li>
+</ul>
+<hr>
+</body>
+</html>
+[OK] SMOKE order-service -> 200
+[CI] OK -> order-service @ ghcr.io/bxcowo/order-service:20251214203439 (via registry)
